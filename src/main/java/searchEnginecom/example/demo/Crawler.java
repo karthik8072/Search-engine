@@ -1,25 +1,58 @@
-package com.example.demo;
+package searchEnginecom.example.demo;
+
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-import java.io.IOException;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
+import org.springframework.stereotype.Service;
 
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+
+@Service
 public class Crawler {
-    public static void main(String[] args) {
-        String url1 = "https://en.wikipedia.org/wiki/GitHub";
-        Document doc = retrieveHTML(url1);
+
+    private static final int MAX_DEPTH = 2;
+
+    public Set<String> crawl(String seedUrl) {
+        Set<String> visitedUrls = new HashSet<>();
+        crawlRecursive(seedUrl, 1, visitedUrls);
+        return visitedUrls;
+    }
+
+    private void crawlRecursive(String url, int depth, Set<String> visitedUrls) {
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            return;
+        }
+        if (depth > MAX_DEPTH || visitedUrls.contains(url)) {
+            return;
+        }
+
+        System.out.println("Crawling (depth " + depth + "): " + url);
+        visitedUrls.add(url);
+
+        Document doc = retrieveHTML(url);
         if (doc != null) {
-            System.out.println("retrieve completed");
+            System.out.println("Page Title: " + doc.title());
+            Elements links = doc.select("a[href]");
+            for (Element link : links) {
+                String nextUrl = link.absUrl("href");
+                if (!nextUrl.isEmpty() && !visitedUrls.contains(nextUrl)) {
+                    crawlRecursive(nextUrl, depth + 1, visitedUrls);
+                }
+            }
         }
     }
-    public static Document retrieveHTML(String url) {
+
+    public Document retrieveHTML(String url) {
         try {
-            Document doc = Jsoup.connect(url).get();
-            System.out.println(doc.html());
-            return doc;
+            return Jsoup.connect(url)
+                    .userAgent("Mozilla/5.0 (compatible; LearningCrawler/1.0)")
+                    .get();
         } catch (IOException e) {
-            System.err.println("failed " + url);
-            e.printStackTrace();
+            System.err.println("Failed to fetch: " + url);
+            return null;
         }
-        return null;
     }
 }
