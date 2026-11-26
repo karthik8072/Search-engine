@@ -1,5 +1,6 @@
 package searchEnginecom.example.demo;
 
+import java.util.Set;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,15 +9,23 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class DemoApplication {
 
+    private static final String DEFAULT_SEED_URL ="https://en.wikipedia.org/wiki/GitHub";
     public static void main(String[] args) {
         SpringApplication.run(DemoApplication.class, args);
     }
-
     @Bean
     CommandLineRunner runCrawler(Crawler crawler) {
         return args -> {
-            var visited = crawler.crawl("https://www.scrapingcourse.com/ecommerce/");
-            System.out.println("Total pages crawled: " + visited.size());
+            String seedUrl = DEFAULT_SEED_URL;
+            if (args != null && args.length > 0 && args[0] != null && !args[0].isBlank()) {
+                seedUrl = args[0].trim();
+            }
+Set<String> storedUrls = crawler.loadStoredUrls();
+            System.out.println("Previously stored URLs: " + storedUrls.size());
+            Set<String> newlyCrawled = crawler.crawl(seedUrl, storedUrls);
+            crawler.saveStoredUrls(newlyCrawled);
+            System.out.println("New pages crawled this run: " + newlyCrawled.size());
+            System.out.println("Total URLs stored: " + (storedUrls.size() + newlyCrawled.size()));
         };
     }
 }
