@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>search · front page</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- Logo above the search bar -->
+    <div class="brand">search<span>.</span></div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <form class="search-form" id="searchForm" role="search">
+
+        <div class="search-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="Search indexed pages..."
+          autocomplete="off"
+          aria-label="Search input"
+          required
+        />
+
+        <button class="search-clear" id="clearBtn" type="button" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <button class="search-button" type="submit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Search
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Utility bar & status -->
+    <div class="toolbar">
+      <div class="status" id="status">
+        <kbd>⏎</kbd> press enter to search &nbsp;·&nbsp; indexed search
+      </div>
+      <button type="button" class="rebuild-btn" id="rebuildBtn">Rebuild Index</button>
+    </div>
+
+    <!-- Search Results -->
+    <div class="results" id="results"></div>
+
+  </div>
+
+  <script src="./index.js"></script>
+</body>
+</html>

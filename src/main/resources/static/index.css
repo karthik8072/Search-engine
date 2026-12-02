@@ -1,0 +1,320 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #FAFAFA;
+  min-height: 100vh;
+  color: #1D242B;
+}
+
+.page {
+  width: 100%;
+  max-width: 900px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 220px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 3rem;
+  transition: padding-top 0.25s ease;
+}
+
+.page.has-results {
+  padding-top: 56px;
+}
+
+/* Logo styling */
+.brand {
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: -1px;
+  color: #1D242B;
+  margin-bottom: 2rem;
+  text-align: center;
+  user-select: none;
+}
+
+.brand span {
+  font-weight: 300;
+  color: #0077C0;
+}
+
+/* Container for the search bar */
+.search-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+/* The Search Bar */
+.search-form {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 60px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+  border: 1px solid #C7EEFF;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.search-form:focus-within {
+  border-color: #0077C0;
+  box-shadow: 0 12px 28px rgba(0, 119, 192, 0.15), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.4rem 0 1.1rem;
+  color: #0077C0;
+  flex-shrink: 0;
+}
+
+.search-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0.65rem 0.6rem;
+  font-size: 1rem;
+  background: transparent;
+  color: #1D242B;
+  min-width: 0;
+  border-radius: 60px;
+}
+
+.search-input::placeholder {
+  color: #8a9aa8;
+  font-weight: 300;
+}
+
+/* Hide native browser clear icon so custom clear button stays clean */
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-clear {
+  background: transparent;
+  border: none;
+  padding: 0 0.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a9aa8;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.search-clear:hover {
+  color: #0077C0;
+}
+
+.search-clear svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.search-input:placeholder-shown ~ .search-clear {
+  display: none;
+}
+
+.search-button {
+  background: #0077C0;
+  border: none;
+  border-radius: 60px;
+  padding: 0.55rem 1.3rem;
+  margin: 0.25rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  transition: background 0.2s, transform 0.05s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.search-button:hover {
+  background: #005a9c;
+}
+
+.search-button:active {
+  transform: scale(0.98);
+}
+
+/* Status & Rebuild toolbar */
+.toolbar {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.status {
+  font-size: 0.9rem;
+  color: #5a6c7a;
+  font-weight: 300;
+}
+
+.status kbd {
+  background: #C7EEFF;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #1D242B;
+  border: 1px solid #a8d8ee;
+}
+
+.rebuild-btn {
+  background: #FFFFFF;
+  color: #0077C0;
+  border: 1px solid #C7EEFF;
+  border-radius: 60px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.rebuild-btn:hover:not(:disabled) {
+  background: #eff9ff;
+  border-color: #0077C0;
+}
+
+.rebuild-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Results */
+.results {
+  width: 100%;
+  max-width: 760px;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid #C7EEFF;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+.card a {
+  color: #0077C0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: #0f766e;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.snippet {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 550px) {
+  .page {
+    padding-top: 120px;
+  }
+
+  .brand {
+    font-size: 2.4rem;
+  }
+
+  .search-container {
+    position: relative;
+    display: block;
+  }
+
+  .search-form {
+    display: block;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    border-radius: 40px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #C7EEFF;
+    padding: 0.7rem 2.4rem 0.7rem 2.6rem;
+    border-radius: 60px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0;
+    top: 0.78rem;
+    padding-left: 0.9rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .search-button {
+    width: 100%;
+    margin: 0.6rem 0 0;
+    justify-content: center;
+    border-radius: 60px;
+    padding: 0.75rem;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.72rem;
+    background: #FFFFFF;
+    border-radius: 50%;
+    z-index: 3;
+  }
+
+  .toolbar {
+    justify-content: center;
+    text-align: center;
+  }
+}
